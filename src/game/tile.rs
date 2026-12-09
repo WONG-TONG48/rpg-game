@@ -2,16 +2,28 @@ use crate::ui::still_image::StillImage;
 use crate::utils::preload_image::TextureManager;
 use macroquad::prelude::*;
 
-const TILES: [(&str, bool); 3] = [
-    ("assets/tiles/sky_1.png", false),
-    ("assets/tiles/grass_1.png", true),
-    ("assets/tiles/dirt_1.png", true),
+const TILES: [(&str, bool,bool);14] = [
+    ("assets/tiles/sky_1.png", false,false),
+    ("assets/tiles/grass_1.png", true,false),
+    ("assets/tiles/dirt_1.png", true,false),
+    ("assets/tiles/grass_2.png", true,false),
+    ("assets/tiles/dirt_2.png", true,false),
+    ("assets/tiles/grass_3.png", true,false),
+    ("assets/tiles/grass_4.png", true,false),
+    ("assets/tiles/grass_5.png", true,false),
+    ("assets/tiles/grass_6.png", true,false),
+    ("assets/tiles/dirt_3.png", true,false),
+    ("assets/tiles/lava_1.png", true,true),
+    ("assets/tiles/lava_2.png", true,true),
+    ("assets/tiles/plant_1.png", true,false),
+    ("assets/tiles/plant_2.png", true,false),
 ];
 const SIZEF: f32 = 128.0;
 
 pub struct Tile {
     tile_id: usize,
     collision: bool,
+    danger:bool,
     img: StillImage,
     x: f32,
     y: f32,
@@ -32,9 +44,26 @@ impl Tile {
             tile_id,
             collision: TILES[tile_id].1,
             img,
+            danger:TILES[tile_id].2,
             x: x as f32,
             y: y as f32,
         }
+    }
+    pub fn get_tile_id(&self) -> usize{
+        self.tile_id
+    }
+    pub fn set_pos(&mut self,x:i32,y:i32){
+        self.x=x as f32;
+        self.y=y as f32;
+    }
+    pub fn set_opacity(&mut self,opacity:f32){
+        self.img.set_opacity(opacity);
+    }
+    pub fn update_tile_id(&mut self, tile_id:usize,tm: &TextureManager){
+        self.img.set_preload(tm.get_preload(TILES[tile_id].0).unwrap());
+        self.collision=TILES[tile_id].1;
+        self.danger=TILES[tile_id].2;
+        self.tile_id=tile_id;
     }
     pub fn draw(&mut self, camera_pos: Vec2) {
         if camera_pos.x > self.x + SIZEF

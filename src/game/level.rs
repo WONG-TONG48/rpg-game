@@ -43,15 +43,11 @@ impl Level {
             self.camera_pos.x -= 500.0 * get_frame_time();
         }
         self.camera_pos.x = self.camera_pos.x.max(0.0);
-        self.camera_pos.x = self
-            .camera_pos
-            .x
-            .min((self.size_x * Tile::SIZE) as f32 - screen_width());
+        self.camera_pos.x = self.camera_pos.x.min((self.size_x * Tile::SIZE) as f32 - screen_width());
         self.camera_pos.y = self.camera_pos.y.max(0.0);
-        self.camera_pos.y = self
-            .camera_pos
-            .y
-            .min((self.size_y * Tile::SIZE) as f32 - screen_height());
+        self.camera_pos.y = self.camera_pos.y.min((self.size_y * Tile::SIZE) as f32 - screen_height());
+
+        
         for i in &mut self.tiles {
             i.draw(self.camera_pos);
         }

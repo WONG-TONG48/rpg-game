@@ -93,6 +93,7 @@ pub struct StillImage {
     zoom_level: f32, // Zoom factor to scale the image
     filename: String, // Store the original filename/path
     angle: f32, // Angle of rotation
+    opacity:f32,
 }
 
 impl StillImage {
@@ -119,9 +120,12 @@ impl StillImage {
             zoom_level: zoom_level.max(0.1),
             filename,
             angle: 0.0,
+            opacity:1.0,
         }
     }
-
+    pub fn set_opacity(&mut self,opacity:f32){
+        self.opacity=opacity;
+    }
     // Constructor for ImageStill with asset path and x, y location
     #[allow(unused)]
     pub async fn new(
@@ -151,6 +155,7 @@ impl StillImage {
                 zoom_level: zoom_level.max(0.1), // Ensure minimum zoom
                 filename: "__empty__".to_string(), // Use a special filename
                 angle: 0.0, // Default angle
+                opacity:1.0,
             };
         }
         
@@ -167,6 +172,7 @@ impl StillImage {
             zoom_level: zoom_level.max(0.1), // Ensure minimum zoom
             filename: asset_path.to_string(), // Store the original filename
             angle: 0.0, // Default angle
+            opacity:1.0,
         }
     }
 
@@ -183,12 +189,12 @@ impl StillImage {
         // Apply zoom factor
         let final_width = draw_width * self.zoom_level;
         let final_height = draw_height * self.zoom_level;
-        
+        let color = Color{r:1.0,g:1.0,b:1.0,a:self.opacity};
         draw_texture_ex(
             &self.texture,
             self.x,
             self.y,
-            WHITE,
+            color,
             DrawTextureParams {
                 rotation: self.angle,
                 dest_size: Some(vec2(final_width, final_height)),
