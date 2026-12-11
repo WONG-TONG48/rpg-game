@@ -2,7 +2,7 @@ use crate::ui::still_image::StillImage;
 use crate::utils::preload_image::TextureManager;
 use macroquad::prelude::*;
 
-const TILES: [(&str, bool,bool);14] = [
+const TILES: [(&str, bool,bool);24] = [
     ("assets/tiles/sky_1.png", false,false),
     ("assets/tiles/grass_1.png", true,false),
     ("assets/tiles/dirt_1.png", true,false),
@@ -11,12 +11,22 @@ const TILES: [(&str, bool,bool);14] = [
     ("assets/tiles/grass_3.png", true,false),
     ("assets/tiles/grass_4.png", true,false),
     ("assets/tiles/grass_5.png", true,false),
-    ("assets/tiles/grass_6.png", true,false),
     ("assets/tiles/dirt_3.png", true,false),
-    ("assets/tiles/lava_1.png", true,true),
-    ("assets/tiles/lava_2.png", true,true),
-    ("assets/tiles/plant_1.png", true,false),
-    ("assets/tiles/plant_2.png", true,false),
+    ("assets/tiles/lava_1.png", false,true),
+    ("assets/tiles/lava_2.png", false,true),
+    ("assets/tiles/plant_1.png", false,false),
+    ("assets/tiles/plant_2.png", false,false),
+    ("assets/tiles/stone_1.png", true,false),
+    ("assets/tiles/stone_2.png", true,false),
+    ("assets/tiles/stone_3.png", true,false),
+    ("assets/tiles/stone_4.png", true,false),
+    ("assets/tiles/stone_5.png", true,false),
+    ("assets/tiles/stone_6.png", true,false),
+    ("assets/tiles/stone_7.png", true,false),
+    ("assets/tiles/stone_8.png", true,false),
+    ("assets/tiles/stone_9.png", true,false),
+    ("assets/tiles/stone_10.png", true,false),
+    ("assets/tiles/stone_11.png", true,false),
 ];
 const SIZEF: f32 = 128.0;
 
@@ -58,6 +68,12 @@ impl Tile {
     }
     pub fn set_opacity(&mut self,opacity:f32){
         self.img.set_opacity(opacity);
+    }
+    pub fn collide(&self,x:f32,y:f32,w:f32,h:f32) -> bool{
+        if !self.collision{
+            return false;
+        }
+        self.x<x+w && self.x+SIZEF>x && self.y<y+h && self.y+SIZEF>y
     }
     pub fn update_tile_id(&mut self, tile_id:usize,tm: &TextureManager){
         self.img.set_preload(tm.get_preload(TILES[tile_id].0).unwrap());

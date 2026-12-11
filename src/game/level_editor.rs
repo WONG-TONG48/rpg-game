@@ -38,8 +38,6 @@ impl LevelEditor {
     pub async fn from_file(file_path: &str, tm: &TextureManager) -> LevelEditor {
         let mut tiles: Vec<Tile> = Vec::new();
         let mut result = TextFile::load_strings(file_path).await.unwrap();
-        // let size_x:i32 = result.remove(0).trim().parse().unwrap();
-        // let size_y:i32 = result.remove(0).trim().parse().unwrap();
         let size_x = result.len() as i32;
         let size_y = result[0].trim().split(" ").into_iter().count() as i32;
         for x in 0..size_x {

@@ -1,0 +1,81 @@
+use crate::game::tile::Tile;
+use crate::ui::still_image::StillImage;
+use crate::utils::preload_image::TextureManager;
+use macroquad::prelude::*;
+
+pub struct Slime {
+    img: StillImage,
+    vel: Vec2,
+    pub pos: Vec2,
+    hitbox:Rect,
+    spirte:u8,
+}
+impl Slime {
+    pub fn new(pos: Vec2, tm: &TextureManager) -> Slime {
+        Slime {
+            img: StillImage::from_preload(
+                tm.get_preload("assets/slime/normal.png").unwrap(),
+                Tile::SIZE as f32,
+                Tile::SIZE as f32,
+                0.0,
+                0.0,
+                true,
+                1.0,
+            ),
+            vel: Vec2::new(1.0, 0.0),
+            pos,
+            hitbox:Rect { x: 0.0, y: 32.0, w: 16.0*(Tile::SIZE/16) as f32, h: 11.0*(Tile::SIZE/16) as f32 },
+            spirte:0
+        }
+    }
+    pub fn draw (&mut self,camera_pos:Vec2,tm: &TextureManager,tiles:&Vec<Tile>){
+        self.vel.y+=14.0*get_frame_time();
+        if self.vel.y > 16.0{
+            self.vel.y=16.0;
+        }
+        self.pos.y+=self.vel.y;
+        for i in tiles{
+            if i.collide(self.hitbox.x+self.pos.x, self.hitbox.y+self.pos.y, self.hitbox.w, self.hitbox.h){
+                
+                self.pos.y-=self.vel.y;
+                if self.vel.y<0.0{
+                    self.vel.y*=-0.2;
+                } else {
+                self.vel.y = -10.0;
+                }
+                break;
+            }
+        }
+        if self.vel.y< -2.0{
+            if self.spirte!=1{
+                self.img.set_preload(tm.get_preload("assets/slime/squish.png").unwrap());
+                self.spirte=1;
+            }
+        }else if self.vel.y> 2.0{
+            if self.spirte!=2{
+
+            self.img.set_preload(tm.get_preload("assets/slime/stretch.png").unwrap());
+            self.spirte=2;}
+
+        }else {
+            if self.spirte!=0{
+            
+            self.img.set_preload(tm.get_preload("assets/slime/normal.png").unwrap());
+            self.spirte=0;}
+        }
+
+        
+        self.pos.x+=self.vel.x;
+        for i in tiles{
+            if i.collide(self.hitbox.x+self.pos.x, self.hitbox.y+self.pos.y, self.hitbox.w, self.hitbox.h){
+                self.pos.x-=self.vel.x;
+                self.vel.x *= -1.0;
+                break;
+            }
+        }
+        // draw_rectangle(self.hitbox.x+self.img.get_x(), self.hitbox.y+self.img.get_y(), self.hitbox.w,self.hitbox.h, Color { r: 1.0, g: 0.0, b: 0.0, a: 0.5 });
+        self.img.set_x(self.pos.x-camera_pos.x);
+        self.img.set_y(self.pos.y-camera_pos.y);
+        self.img.draw();
+    }
+}

@@ -9,6 +9,8 @@ mod game;
 mod intro;
 mod ui;
 mod utils;
+mod level1;
+mod start;
 
 use crate::utils::preload_image::TextureManager;
 use macroquad::prelude::*;
@@ -33,16 +35,16 @@ async fn main() {
     tm.preload_with_loading_screen(
         [
             //intro frames
-            "assets/intro/frame_1.png",
-            "assets/intro/frame_2.png",
-            "assets/intro/frame_3.png",
-            "assets/intro/frame_4.png",
-            "assets/intro/frame_5.png",
-            "assets/intro/frame_6.png",
-            "assets/intro/frame_7.png",
-            "assets/intro/frame_8.png",
-            "assets/intro/frame_9.png",
-            "assets/intro/frame_10.png",
+            // "assets/intro/frame_1.png",
+            // "assets/intro/frame_2.png",
+            // "assets/intro/frame_3.png",
+            // "assets/intro/frame_4.png",
+            // "assets/intro/frame_5.png",
+            // "assets/intro/frame_6.png",
+            // "assets/intro/frame_7.png",
+            // "assets/intro/frame_8.png",
+            // "assets/intro/frame_9.png",
+            // "assets/intro/frame_10.png",
 
             //tiles
             "assets/tiles/sky_1.png",
@@ -54,17 +56,34 @@ async fn main() {
             "assets/tiles/dirt_3.png",
             "assets/tiles/grass_4.png",
             "assets/tiles/grass_5.png",
-            "assets/tiles/grass_6.png",
             "assets/tiles/lava_1.png",
             "assets/tiles/lava_2.png",
             "assets/tiles/plant_1.png",
             "assets/tiles/plant_2.png",
+            "assets/tiles/stone_1.png",
+            "assets/tiles/stone_2.png",
+            "assets/tiles/stone_3.png",
+            "assets/tiles/stone_4.png",
+            "assets/tiles/stone_5.png",
+            "assets/tiles/stone_6.png",
+            "assets/tiles/stone_7.png",
+            "assets/tiles/stone_8.png",
+            "assets/tiles/stone_9.png",
+            "assets/tiles/stone_10.png",
+            "assets/tiles/stone_11.png",
+
+            //enemy sprites
+            "assets/slime/normal.png",
+            "assets/slime/stretch.png",
+            "assets/slime/squish.png",
+
+            //start screen
+            "assets/start_screen.png",
         ],
         None,
         None,
-    )
-    .await;
-    let mut current_screen = "intro".to_string();
+    ).await;
+    let mut current_screen = "level1".to_string();
     let mut last_switch = get_time() - 0.02;
 
     loop {
@@ -72,6 +91,8 @@ async fn main() {
             current_screen = match current_screen.as_str() {
                 "editor" => editor::run(&tm).await,
                 "intro" => intro::run(&tm).await,
+                "level1" => level1::run(&tm).await,
+                "start" => start::run(&tm).await,
                 _ => break,
             };
             last_switch = get_time();

@@ -24,7 +24,7 @@ pub async fn run(tm:&TextureManager) -> String {
         clear_background(BLUE);
         if get_time()-last_change>frames[frame].1{
             if frame==frames.len()-1{
-                return "editor".to_string();
+                return "level1".to_string();
             }
             frame+=1;
             last_change=get_time();
