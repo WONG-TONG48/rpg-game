@@ -71,14 +71,36 @@ async fn main() {
             "assets/tiles/stone_9.png",
             "assets/tiles/stone_10.png",
             "assets/tiles/stone_11.png",
+            //placeholder tiles
+            "assets/tiles/slime.png",
+            "assets/tiles/crab.png",
 
             //enemy sprites
             "assets/slime/normal.png",
             "assets/slime/stretch.png",
             "assets/slime/squish.png",
+            "assets/crab/walk_1.png",
+            "assets/crab/walk_2.png",
 
             //start screen
             "assets/start_screen.png",
+            "assets/title.png",
+
+            //player sprites
+            "assets/player/idle.png",
+            "assets/player/walk1.png",
+            "assets/player/walk2.png",
+            "assets/player/walk3.png",
+            "assets/player/fall.png",
+            "assets/player/jump.png",
+            "assets/player/attack.png",
+            "assets/player/idlef.png",
+            "assets/player/walk1f.png",
+            "assets/player/walk2f.png",
+            "assets/player/walk3f.png",
+            "assets/player/fallf.png",
+            "assets/player/jumpf.png",
+            "assets/player/attackf.png",
         ],
         None,
         None,

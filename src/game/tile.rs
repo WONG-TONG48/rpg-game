@@ -2,7 +2,7 @@ use crate::ui::still_image::StillImage;
 use crate::utils::preload_image::TextureManager;
 use macroquad::prelude::*;
 
-const TILES: [(&str, bool,bool);24] = [
+const TILES: [(&str, bool,bool);26] = [
     ("assets/tiles/sky_1.png", false,false),
     ("assets/tiles/grass_1.png", true,false),
     ("assets/tiles/dirt_1.png", true,false),
@@ -27,6 +27,8 @@ const TILES: [(&str, bool,bool);24] = [
     ("assets/tiles/stone_9.png", true,false),
     ("assets/tiles/stone_10.png", true,false),
     ("assets/tiles/stone_11.png", true,false),
+    ("assets/tiles/crab.png", false,false),
+    ("assets/tiles/slime.png", false,false),
 ];
 const SIZEF: f32 = 128.0;
 
@@ -75,11 +77,23 @@ impl Tile {
         }
         self.x<x+w && self.x+SIZEF>x && self.y<y+h && self.y+SIZEF>y
     }
+    pub fn collide_point(&self,x:f32,y:f32) -> bool{
+        if !self.collision{
+            return false;
+        }
+        self.x<=x && self.x+SIZEF>=x && self.y<=y && self.y+SIZEF>=y
+    }
     pub fn update_tile_id(&mut self, tile_id:usize,tm: &TextureManager){
         self.img.set_preload(tm.get_preload(TILES[tile_id].0).unwrap());
         self.collision=TILES[tile_id].1;
         self.danger=TILES[tile_id].2;
         self.tile_id=tile_id;
+    }
+    pub fn is_slime(id:usize)->bool{
+        return TILES[id].0.contains("slime");
+    }
+     pub fn is_crab(id:usize)->bool{
+        return TILES[id].0.contains("crab");
     }
     pub fn draw(&mut self, camera_pos: Vec2) {
         if camera_pos.x > self.x + SIZEF

@@ -22,7 +22,7 @@ impl Slime {
                 true,
                 1.0,
             ),
-            vel: Vec2::new(1.0, 0.0),
+            vel: Vec2::new(-1.0, 0.0),
             pos,
             hitbox:Rect { x: 0.0, y: 32.0, w: 16.0*(Tile::SIZE/16) as f32, h: 11.0*(Tile::SIZE/16) as f32 },
             spirte:0
