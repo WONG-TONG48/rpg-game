@@ -51,13 +51,13 @@ impl Level {
             tiles,
             size_x,
             size_y,
-            player: Player::new(vec2(4000.0, 200.0), tm),
+            player: Player::new(vec2(4000.0, 200.0), 100.0,tm),
             slimes,
             crabs,
         }
     }
     pub fn draw(&mut self, tm: &TextureManager) {
-        self.camera_pos += (self.player.pos - (self.camera_pos + Vec2::new(screen_width() / 2.0, screen_height() / 2.0))) / 10.0;
+        self.camera_pos += (self.player.get_pos() - (self.camera_pos + Vec2::new(screen_width() / 2.0, screen_height() / 2.0))) / 10.0;
         self.camera_pos.x = self.camera_pos.x.max(0.0);
         self.camera_pos.x = self.camera_pos.x.min((self.size_x * Tile::SIZE) as f32 - screen_width());
         self.camera_pos.y = self.camera_pos.y.max(0.0);
@@ -66,12 +66,13 @@ impl Level {
         for i in &mut self.tiles {
             i.draw(self.camera_pos);
         }
-        self.player.draw(self.camera_pos, tm, &self.tiles);
         for i in &mut self.slimes {
             i.draw(self.camera_pos, tm, &self.tiles);
         }
         for i in &mut self.crabs {
-            i.draw(self.camera_pos, tm, &self.tiles);
+            i.draw(self.camera_pos, tm, &self.tiles,&mut self.player);
         }
+        self.player.draw(self.camera_pos, tm, &self.tiles);
+
     }
 }
